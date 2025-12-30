@@ -1,19 +1,44 @@
-# Prueba Tecnica - Clean Architecture Example
+# Task Manager API
+API REST para gestionar tareas.
 
-Simple FastAPI example following a minimal Clean Architecture layout.
+## Tecnologías
+* Python 3.14
+* FastAPI
+* SQLAlchemy
+* PostgreSQL
+* Docker
+* Python-JOSE para JWT
+* Passlib
+* Pydantic
 
-Run the API locally:
+## Instrucciones
+1. Clonar el repositorio:
+   ~~~
+   git clone https://github.com/JeremyGM1/Task-Manager-API.git
+   ~~~
+2. Crear la base de datos y levantar la API:
+   ~~~
+   docker compose up
+   ~~~
+3. Documentación: http://localhost:8000/redoc
 
-```bash
-pip install -r requirements.txt
-python index.py
-# or
-uvicorn index:app --reload
-```
+## Ejemplo de uso en Postman
+POST http://localhost:8000/tasks
+Body raw
+~~~
+{
+    "title": "Lavar el auto",
+    "description": "Llever el auto al lavadero a las 14:00",
+    "status": "pending"
+}
+~~~
+POST http://localhost:8000/auth/login
+Body raw
+~~~
+{
+    "username": "admin",
+    "password": "admin123"
+}
+~~~
 
-API endpoints:
-- `GET /items`
-- `POST /items`
-- `GET /items/{id}`
-- `PUT /items/{id}`
-- `DELETE /items/{id}`
+4. También puede usarce en Swagger: http://localhost:8000/docs
