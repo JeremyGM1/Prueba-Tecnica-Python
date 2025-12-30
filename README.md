@@ -20,7 +20,23 @@ API REST para gestionar tareas.
    ~~~
    docker compose up
    ~~~
-3. Documentación: http://localhost:8000/redoc
+3. Entrar a la interfaz de Swagger Documentación: http://localhost:8000/docs
+4. Entrar al endpoint /auth/login e ingresar las siguientes credenciales y copiar el access_token en la respuesta
+   ~~~
+   {
+    "username": "admin",
+    "password": "admin123"
+   }
+   ~~~
+
+   Ejemplo de respuesta
+   ~~~
+   {
+    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhZG1pbiJ9.f5foN9sVuAKTdTQvR86MOzESfjW8bV5qW3eA1KjRujY",
+    "token_type": "bearer"
+   }
+   ~~~
+5. Pegar el token en la pestaña de Authorize en la parte superior de Swagger
 
 ## Ejemplo de uso en Postman
 POST http://localhost:8000/tasks
@@ -40,5 +56,3 @@ Body raw
     "password": "admin123"
 }
 ~~~
-
-4. También puede usarce en Swagger: http://localhost:8000/docs
